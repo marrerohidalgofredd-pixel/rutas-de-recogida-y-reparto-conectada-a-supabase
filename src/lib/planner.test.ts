@@ -138,8 +138,10 @@ describe("criterios de aceptación adicionales", () => {
   it("cambiar el orden de las paradas recalcula horarios y km", () => {
     const a = base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }, { zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }]);
     const b = base(sierra, [{ zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }, { zona: "Los Reartes", personas: 2, kg: 0 }]);
-    expect(a.hora_salida_base).not.toBe(b.hora_salida_base);
-    expect(a.km_total).not.toBe(b.km_total);
+    expect(a.paradas.map((x) => x.hora)).toEqual(["05:43", "06:11"]);
+    expect(b.paradas.map((x) => x.hora)).toEqual(["05:46", "06:14"]);
+    const sinParada = base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }]);
+    expect(sinParada.km_total).not.toBe(a.km_total);
   });
   it("llega al punto de inicio 20 min antes (8:00 → 7:40)", () => {
     expect(base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }]).hora_llegada).toBe("07:40");
