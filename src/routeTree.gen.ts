@@ -10,33 +10,186 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedGuiaRouteImport } from './routes/_authenticated/guia'
+import { Route as AuthenticatedMisReservasRouteImport } from './routes/_authenticated/mis-reservas'
+import { Route as SalidasIdRouteImport } from './routes/salidas.$id'
+import { Route as AuthenticatedChoferIndexRouteImport } from './routes/_authenticated/chofer.index'
+import { Route as AuthenticatedChoferHojaIdRouteImport } from './routes/_authenticated/chofer.$hojaId'
+import { Route as AuthenticatedCoordIndexRouteImport } from './routes/_authenticated/coord.index'
+import { Route as AuthenticatedCoordCatalogosRouteImport } from './routes/_authenticated/coord.catalogos'
+import { Route as AuthenticatedCoordMetricasRouteImport } from './routes/_authenticated/coord.metricas'
+import { Route as AuthenticatedCoordReservasRouteImport } from './routes/_authenticated/coord.reservas'
+import { Route as AuthenticatedCoordFechaIdRouteImport } from './routes/_authenticated/coord.fecha.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedGuiaRoute = AuthenticatedGuiaRouteImport.update({
+  id: '/guia',
+  path: '/guia',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMisReservasRoute =
+  AuthenticatedMisReservasRouteImport.update({
+    id: '/mis-reservas',
+    path: '/mis-reservas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const SalidasIdRoute = SalidasIdRouteImport.update({
+  id: '/salidas/$id',
+  path: '/salidas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedChoferIndexRoute =
+  AuthenticatedChoferIndexRouteImport.update({
+    id: '/chofer/',
+    path: '/chofer/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedChoferHojaIdRoute =
+  AuthenticatedChoferHojaIdRouteImport.update({
+    id: '/chofer/$hojaId',
+    path: '/chofer/$hojaId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCoordIndexRoute = AuthenticatedCoordIndexRouteImport.update({
+  id: '/coord/',
+  path: '/coord/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCoordCatalogosRoute =
+  AuthenticatedCoordCatalogosRouteImport.update({
+    id: '/coord/catalogos',
+    path: '/coord/catalogos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCoordMetricasRoute =
+  AuthenticatedCoordMetricasRouteImport.update({
+    id: '/coord/metricas',
+    path: '/coord/metricas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCoordReservasRoute =
+  AuthenticatedCoordReservasRouteImport.update({
+    id: '/coord/reservas',
+    path: '/coord/reservas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCoordFechaIdRoute =
+  AuthenticatedCoordFechaIdRouteImport.update({
+    id: '/coord/fecha/$id',
+    path: '/coord/fecha/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/guia': typeof AuthenticatedGuiaRoute
+  '/mis-reservas': typeof AuthenticatedMisReservasRoute
+  '/salidas/$id': typeof SalidasIdRoute
+  '/chofer/$hojaId': typeof AuthenticatedChoferHojaIdRoute
+  '/coord/catalogos': typeof AuthenticatedCoordCatalogosRoute
+  '/coord/metricas': typeof AuthenticatedCoordMetricasRoute
+  '/coord/reservas': typeof AuthenticatedCoordReservasRoute
+  '/chofer/': typeof AuthenticatedChoferIndexRoute
+  '/coord/': typeof AuthenticatedCoordIndexRoute
+  '/coord/fecha/$id': typeof AuthenticatedCoordFechaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/guia': typeof AuthenticatedGuiaRoute
+  '/mis-reservas': typeof AuthenticatedMisReservasRoute
+  '/salidas/$id': typeof SalidasIdRoute
+  '/chofer/$hojaId': typeof AuthenticatedChoferHojaIdRoute
+  '/coord/catalogos': typeof AuthenticatedCoordCatalogosRoute
+  '/coord/metricas': typeof AuthenticatedCoordMetricasRoute
+  '/coord/reservas': typeof AuthenticatedCoordReservasRoute
+  '/chofer': typeof AuthenticatedChoferIndexRoute
+  '/coord': typeof AuthenticatedCoordIndexRoute
+  '/coord/fecha/$id': typeof AuthenticatedCoordFechaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/guia': typeof AuthenticatedGuiaRoute
+  '/_authenticated/mis-reservas': typeof AuthenticatedMisReservasRoute
+  '/salidas/$id': typeof SalidasIdRoute
+  '/_authenticated/chofer/$hojaId': typeof AuthenticatedChoferHojaIdRoute
+  '/_authenticated/coord/catalogos': typeof AuthenticatedCoordCatalogosRoute
+  '/_authenticated/coord/metricas': typeof AuthenticatedCoordMetricasRoute
+  '/_authenticated/coord/reservas': typeof AuthenticatedCoordReservasRoute
+  '/_authenticated/chofer/': typeof AuthenticatedChoferIndexRoute
+  '/_authenticated/coord/': typeof AuthenticatedCoordIndexRoute
+  '/_authenticated/coord/fecha/$id': typeof AuthenticatedCoordFechaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/guia'
+    | '/mis-reservas'
+    | '/salidas/$id'
+    | '/chofer/$hojaId'
+    | '/coord/catalogos'
+    | '/coord/metricas'
+    | '/coord/reservas'
+    | '/chofer/'
+    | '/coord/'
+    | '/coord/fecha/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/guia'
+    | '/mis-reservas'
+    | '/salidas/$id'
+    | '/chofer/$hojaId'
+    | '/coord/catalogos'
+    | '/coord/metricas'
+    | '/coord/reservas'
+    | '/chofer'
+    | '/coord'
+    | '/coord/fecha/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/guia'
+    | '/_authenticated/mis-reservas'
+    | '/salidas/$id'
+    | '/_authenticated/chofer/$hojaId'
+    | '/_authenticated/coord/catalogos'
+    | '/_authenticated/coord/metricas'
+    | '/_authenticated/coord/reservas'
+    | '/_authenticated/chofer/'
+    | '/_authenticated/coord/'
+    | '/_authenticated/coord/fecha/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  SalidasIdRoute: typeof SalidasIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +201,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/guia': {
+      id: '/_authenticated/guia'
+      path: '/guia'
+      fullPath: '/guia'
+      preLoaderRoute: typeof AuthenticatedGuiaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mis-reservas': {
+      id: '/_authenticated/mis-reservas'
+      path: '/mis-reservas'
+      fullPath: '/mis-reservas'
+      preLoaderRoute: typeof AuthenticatedMisReservasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/salidas/$id': {
+      id: '/salidas/$id'
+      path: '/salidas/$id'
+      fullPath: '/salidas/$id'
+      preLoaderRoute: typeof SalidasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/chofer/': {
+      id: '/_authenticated/chofer/'
+      path: '/chofer'
+      fullPath: '/chofer/'
+      preLoaderRoute: typeof AuthenticatedChoferIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/chofer/$hojaId': {
+      id: '/_authenticated/chofer/$hojaId'
+      path: '/chofer/$hojaId'
+      fullPath: '/chofer/$hojaId'
+      preLoaderRoute: typeof AuthenticatedChoferHojaIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coord/': {
+      id: '/_authenticated/coord/'
+      path: '/coord'
+      fullPath: '/coord/'
+      preLoaderRoute: typeof AuthenticatedCoordIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coord/catalogos': {
+      id: '/_authenticated/coord/catalogos'
+      path: '/coord/catalogos'
+      fullPath: '/coord/catalogos'
+      preLoaderRoute: typeof AuthenticatedCoordCatalogosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coord/metricas': {
+      id: '/_authenticated/coord/metricas'
+      path: '/coord/metricas'
+      fullPath: '/coord/metricas'
+      preLoaderRoute: typeof AuthenticatedCoordMetricasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coord/reservas': {
+      id: '/_authenticated/coord/reservas'
+      path: '/coord/reservas'
+      fullPath: '/coord/reservas'
+      preLoaderRoute: typeof AuthenticatedCoordReservasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coord/fecha/$id': {
+      id: '/_authenticated/coord/fecha/$id'
+      path: '/coord/fecha/$id'
+      fullPath: '/coord/fecha/$id'
+      preLoaderRoute: typeof AuthenticatedCoordFechaIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedGuiaRoute: typeof AuthenticatedGuiaRoute
+  AuthenticatedMisReservasRoute: typeof AuthenticatedMisReservasRoute
+  AuthenticatedChoferHojaIdRoute: typeof AuthenticatedChoferHojaIdRoute
+  AuthenticatedCoordCatalogosRoute: typeof AuthenticatedCoordCatalogosRoute
+  AuthenticatedCoordMetricasRoute: typeof AuthenticatedCoordMetricasRoute
+  AuthenticatedCoordReservasRoute: typeof AuthenticatedCoordReservasRoute
+  AuthenticatedChoferIndexRoute: typeof AuthenticatedChoferIndexRoute
+  AuthenticatedCoordIndexRoute: typeof AuthenticatedCoordIndexRoute
+  AuthenticatedCoordFechaIdRoute: typeof AuthenticatedCoordFechaIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedGuiaRoute: AuthenticatedGuiaRoute,
+  AuthenticatedMisReservasRoute: AuthenticatedMisReservasRoute,
+  AuthenticatedChoferHojaIdRoute: AuthenticatedChoferHojaIdRoute,
+  AuthenticatedCoordCatalogosRoute: AuthenticatedCoordCatalogosRoute,
+  AuthenticatedCoordMetricasRoute: AuthenticatedCoordMetricasRoute,
+  AuthenticatedCoordReservasRoute: AuthenticatedCoordReservasRoute,
+  AuthenticatedChoferIndexRoute: AuthenticatedChoferIndexRoute,
+  AuthenticatedCoordIndexRoute: AuthenticatedCoordIndexRoute,
+  AuthenticatedCoordFechaIdRoute: AuthenticatedCoordFechaIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  SalidasIdRoute: SalidasIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
