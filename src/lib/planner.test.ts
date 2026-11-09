@@ -136,8 +136,8 @@ describe("criterios de aceptación adicionales", () => {
     expect(base(combi, [{ zona: "Los Reartes", personas: 10, kg: 60 }]).avisos).toContain("Excede la carga: 160 de 150 kg.");
   });
   it("cambiar el orden de las paradas recalcula horarios y km", () => {
-    const a = base(sierra, [{ zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }, { zona: "Villa General Belgrano", personas: 2, kg: 0 }]);
-    const b = base(sierra, [{ zona: "Villa General Belgrano", personas: 2, kg: 0 }, { zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }]);
+    const a = base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }, { zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }]);
+    const b = base(sierra, [{ zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }, { zona: "Los Reartes", personas: 2, kg: 0 }]);
     expect(a.hora_salida_base).not.toBe(b.hora_salida_base);
     expect(a.km_total).not.toBe(b.km_total);
   });
