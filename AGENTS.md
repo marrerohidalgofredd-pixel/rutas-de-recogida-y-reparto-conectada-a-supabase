@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Route-planning rules live as pure functions in `src/lib/planner.ts` (tested in `planner.test.ts`); UI recalculates live with them, DB functions re-validate on publish.
+- Seat/balance changes go only through SECURITY DEFINER SQL functions with an idempotency key (`p_clave`); clients never insert/update reservas directly.
+- One role per user in `public.user_roles`; staff link to `public.personal.user_id`.

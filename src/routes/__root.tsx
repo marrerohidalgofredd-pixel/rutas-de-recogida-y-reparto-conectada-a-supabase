@@ -9,6 +9,11 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { Toaster } from "@/components/ui/sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { yoQuery } from "@/lib/session";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,16 +86,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Champaquí Adventure — Trekking serrano en Calamuchita" },
+      { name: "description", content: "Salidas de trekking en las sierras de Córdoba con recogida en tu alojamiento." },
+      { property: "og:title", content: "Champaquí Adventure" },
+      { property: "og:description", content: "Salidas de trekking en las sierras de Córdoba con recogida en tu alojamiento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@400;600;700&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -106,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <HeadContent />
       </head>
@@ -120,11 +127,68 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      router.invalidate();
+      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      else queryClient.setQueryData(["yo"], null);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
+      <Encabezado />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Toaster richColors position="top-center" />
     </QueryClientProvider>
+  );
+}
+
+function Encabezado() {
+  const { data: yo } = useQuery(yoQuery);
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const salir = async () => {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  };
+  const link = "px-2 py-1 text-sm font-semibold hover:text-secondary";
+  return (
+    <header className="alto-contraste">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+        <Link to="/" className="font-display text-lg leading-none">
+          Champaquí <span className="text-secondary">Adventure</span>
+        </Link>
+        <nav className="flex flex-1 flex-wrap items-center gap-1">
+          <Link to="/" className={link}>Salidas</Link>
+          {yo?.rol === "caminante" && <Link to="/mis-reservas" className={link}>Mis reservas</Link>}
+          {yo?.rol === "chofer" && <Link to="/chofer" className={link}>Mis hojas de ruta</Link>}
+          {yo?.rol === "guia" && <Link to="/guia" className={link}>Mis salidas</Link>}
+          {yo?.rol === "coordinacion" && (
+            <>
+              <Link to="/coord" className={link}>Calendario</Link>
+              <Link to="/coord/reservas" className={link}>Reservas</Link>
+              <Link to="/coord/catalogos" className={link}>Catálogos</Link>
+              <Link to="/coord/metricas" className={link}>Métricas</Link>
+            </>
+          )}
+        </nav>
+        {yo ? (
+          <div className="flex items-center gap-3 text-sm">
+            <span className="opacity-80">{yo.nombre} · {yo.rol}</span>
+            <button onClick={salir} className="rounded-sm border border-sidebar-border px-3 py-1 font-semibold hover:bg-sidebar-accent">Salir</button>
+          </div>
+        ) : (
+          <Link to="/auth" className="rounded-sm bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground">Ingresar</Link>
+        )}
+      </div>
+    </header>
   );
 }
