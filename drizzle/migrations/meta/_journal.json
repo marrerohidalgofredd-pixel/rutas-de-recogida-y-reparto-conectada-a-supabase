@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794253144220,
+      "tag": "0000_esquema_champaqui",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794253997588,
+      "tag": "0001_fix_publicar_rutas",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794254051827,
+      "tag": "0002_guia_ve_toda_la_salida",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794256003319,
+      "tag": "0003_fix_hojas_lectura_recursion",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794257123946,
+      "tag": "0004_umbral_pocos_cupos",
+      "breakpoints": true
+    }
+  ]
+}
