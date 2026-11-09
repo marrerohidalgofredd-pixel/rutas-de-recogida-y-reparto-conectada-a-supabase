@@ -32,7 +32,8 @@ Abrí la app, tocá **Ingresar** (`/auth`) y usá cualquiera de estas cuentas. T
 2. **Autenticación**: en Supabase → Authentication → Providers → Email: Email habilitado y **"Confirm email" desactivado**.
 3. **Variables del servidor**: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (y `SUPABASE_SERVICE_ROLE_KEY` solo en el servidor). Las del navegador (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`) ya están en el proyecto. La clave de servicio nunca va al navegador ni al repositorio.
 4. **Verificar**: entrar como `coordinacion@champaqui.test` → fecha del domingo 15/11 → **Proponer rutas**: Combi rechazada por ripio, 2 camionetas, primera salida 05:55.
-5. **Pruebas**: `bunx vitest run src/lib/planner.test.ts` (16 pruebas).
+5. **Pruebas**: `bunx vitest run src/lib/planner.test.ts` (24 pruebas).
+6. **Compartir**: invitar a `partners@kodarvia.com` desde el botón Compartir del proyecto en Lovable.
 
 ## Stack
 React 19 + TanStack Start + Tailwind CSS v4 + Supabase propio (Postgres, Auth, RLS).
@@ -61,6 +62,31 @@ Implementadas en `src/lib/planner.ts` (probadas en `src/lib/planner.test.ts`) y 
 ## Base de datos
 - Cada operación de cupo/saldo (`crear_reserva`, `registrar_sena`, `cancelar_reserva`, `suspender_fecha`, `publicar_rutas`, `registrar_cierre`) corre en una sola transacción, con clave de idempotencia; si hay conflicto se muestra el mensaje en pantalla.
 - Un rol por usuario en `user_roles`, no editable desde la app. El chofer solo ve sus hojas.
+
+## Criterios de aceptación (verificados el 09/11/2026)
+
+| Criterio | Cómo se comprobó | Resultado |
+|---|---|---|
+| Villa Alpina solo admite 4x4 y se explica el rechazo | Prueba + pantalla de coordinación ("Combi: No entra por el ripio, elegí una 4x4") | OK |
+| Caminantes + guías ≤ asientos | Prueba "Excede asientos" | OK |
+| Mochilas (10 kg) + paquetes ≤ carga máxima | Prueba "Excede la carga" | OK |
+| Reordenar paradas recalcula horarios y km sin recargar | Prueba del recálculo (la pantalla lo usa en vivo al arrastrar) | OK |
+| Llegada 20 min antes; recogida ≤ 90 min | Pruebas (7:40 para inicio 8:00; aviso al pasar 90) | OK |
+| 1 guía cada 8, redondeando hacia arriba | Prueba (8→1, 9→2, 17→3) | OK |
+| Guía maneja solo con grupo ≤ 6 y habilitación | Prueba | OK |
+| Chofer ≤ 8 h de volante y ≥ 10 h de descanso | Prueba | OK |
+| Vehículo en service no aparece | Prueba | OK |
+| Aviso a 9.000 km, bloqueo a 10.000 | Prueba + validación al publicar | OK |
+| Suspender libera vehículos/personal y pasa reservas a Reubicar | Prueba en la base (hojas borradas, reservas Reubicar) | OK |
+| Sin mínimo a 3 días → En riesgo | Prueba en la base (12/11 pasa a En riesgo; 14/11 sigue Abierta) | OK |
+| Margen descuenta km, viáticos, paquetes y honorario | Prueba | OK |
+| RLS: el chofer solo ve sus hojas | Prueba en la base (Ramón ve 1, Silvia 0, caminante 0) | OK |
+| Caso del briefing reproducible con datos sintéticos | Pantalla: 2 camionetas, Combi rechazada, salida 05:55 | OK |
+| README, SQL y `.env.example` en el proyecto | `README.md`, `drizzle/migrations/*.sql`, `supabase/seed.sql`, `supabase/datos_actuales.sql`, `.env.example` | OK |
+| Vista previa funcionando contra Supabase | https://id-preview--c5be6161-75af-5391-9620-a500b4860bce.lovable.app | OK |
+| Proyecto compartido con partners@kodarvia.com | Lo hace el dueño: botón **Share/Compartir** arriba a la derecha → invitar ese correo | Pendiente (usuario) |
+
+Pruebas automáticas: `bunx vitest run src/lib/planner.test.ts` → 24 pruebas OK.
 
 ## Pendientes recomendados
 - Activar en Supabase la protección contra contraseñas filtradas (Authentication → Policies).
