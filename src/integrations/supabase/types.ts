@@ -332,6 +332,7 @@ export type Database = {
           nombre: string
           precio: number
           punto_inicio: string
+          umbral_pocos_cupos: number
         }
         Insert: {
           cupo: number
@@ -347,6 +348,7 @@ export type Database = {
           nombre: string
           precio: number
           punto_inicio: string
+          umbral_pocos_cupos?: number
         }
         Update: {
           cupo?: number
@@ -362,6 +364,7 @@ export type Database = {
           nombre?: string
           precio?: number
           punto_inicio?: string
+          umbral_pocos_cupos?: number
         }
         Relationships: [
           {
