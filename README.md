@@ -49,6 +49,7 @@ Domingo 15/11/2026, "Puesto Moisés López y Cascada Las Petacas": 2 caminantes 
 
 ## Reglas
 Implementadas en `src/lib/planner.ts` (probadas en `src/lib/planner.test.ts`) y en funciones SQL:
+
 - Solo reservas Confirmadas. Zonas que exigen 4x4 primero, vehículos 4x4 primero, sin partir reservas, orden por zona más cercana desde la base. Ripio solo 4x4.
 - Asientos = caminantes + guías (el chofer no cuenta). Peso = 10 kg por persona + paquetes.
 - Llegada 20 min antes, 5 min por parada, 10 por entrega, desde la primera recogida hasta el inicio ≤ 90 min, salida calculada hacia atrás.
