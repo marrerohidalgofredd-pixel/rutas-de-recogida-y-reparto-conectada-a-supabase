@@ -120,3 +120,43 @@ describe("reglas", () => {
     expect(m.margen).toBe(504000 - 151200 - 40000 - 84000 - 60480);
   });
 });
+
+describe("criterios de aceptación adicionales", () => {
+  const base = (veh: Vehiculo, paradas: { zona: string; personas: number; kg: number; tipo?: "recogida" | "entrega" }[], guias: string[] = []) =>
+    recalcularHoja({ vehiculo_id: veh.id, chofer_id: null, guia_ids: guias, conductor_guia: false,
+      paradas: paradas.map((p) => ({ tipo: p.tipo ?? "recogida", zona: p.zona, reserva_ids: [], paquete_ids: [], personas: p.personas, kg: p.kg, hora: "", etiqueta: "" })) },
+      { salida, dist, vehiculo: veh, zonas });
+  it("una ruta a Villa Alpina con vehículo no 4x4 se rechaza explicando el ripio", () => {
+    expect(base(combi, [{ zona: "Los Reartes", personas: 2, kg: 0 }]).avisos).toContain("No entra por el ripio, elegí una 4x4.");
+  });
+  it("caminantes + guías por encima de los asientos da aviso", () => {
+    expect(base(cumbre, [{ zona: "Los Reartes", personas: 4, kg: 0 }], ["g1"]).avisos).toContain("Excede asientos: 5 de 4.");
+  });
+  it("mochilas (10 kg por persona) + paquetes por encima de la carga da aviso", () => {
+    expect(base(combi, [{ zona: "Los Reartes", personas: 10, kg: 60 }]).avisos).toContain("Excede la carga: 160 de 150 kg.");
+  });
+  it("cambiar el orden de las paradas recalcula horarios y km", () => {
+    const a = base(sierra, [{ zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }, { zona: "Villa General Belgrano", personas: 2, kg: 0 }]);
+    const b = base(sierra, [{ zona: "Villa General Belgrano", personas: 2, kg: 0 }, { zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }]);
+    expect(a.hora_salida_base).not.toBe(b.hora_salida_base);
+    expect(a.km_total).not.toBe(b.km_total);
+  });
+  it("llega al punto de inicio 20 min antes (8:00 → 7:40)", () => {
+    expect(base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }]).hora_llegada).toBe("07:40");
+  });
+  it("más de 90 min desde la primera recogida da aviso", () => {
+    const h = base(sierra, [{ zona: "Santa Rosa de Calamuchita", personas: 1, kg: 0 }, { zona: "Los Reartes", personas: 1, kg: 0 }, { zona: "Villa General Belgrano", personas: 1, kg: 0 }]);
+    expect(h.avisos.some((x) => x.includes("máximo 90"))).toBe(true);
+  });
+  it("un guía cada 8 caminantes redondeando hacia arriba", () => {
+    expect([guiasNecesarios(8), guiasNecesarios(9), guiasNecesarios(17)]).toEqual([1, 2, 3]);
+  });
+  it("el guía maneja solo con grupo ≤ 6 y si tiene la habilitación", () => {
+    const soloGuias = personal.filter((p) => p.tipo === "guia");
+    const chico = caso({ personal: soloGuias, reservas: [R("a", "Los Reartes", 3)] });
+    expect(chico.hojas[0].conductor_guia).toBe(true);
+    expect(chico.hojas[0].guia_ids).toContain("lautaro");
+    const sinHabilitacion = caso({ personal: soloGuias.map((p) => ({ ...p, conduce: false })), reservas: [R("a", "Los Reartes", 3)] });
+    expect(sinHabilitacion.hojas[0]?.conductor_guia ?? false).toBe(false);
+  });
+});
