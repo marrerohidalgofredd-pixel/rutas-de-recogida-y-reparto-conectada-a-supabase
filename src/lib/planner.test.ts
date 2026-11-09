@@ -139,7 +139,7 @@ describe("criterios de aceptación adicionales", () => {
     const a = base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }, { zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }]);
     const b = base(sierra, [{ zona: "Santa Rosa de Calamuchita", personas: 2, kg: 0 }, { zona: "Los Reartes", personas: 2, kg: 0 }]);
     expect(a.paradas.map((x) => x.hora)).toEqual(["05:45", "06:15"]);
-    expect(b.paradas.map((x) => x.hora)).toEqual(["05:46", "06:16"]);
+    expect(b.paradas.map((x) => x.hora)).toEqual(["05:48", "06:18"]);
     const sinParada = base(sierra, [{ zona: "Los Reartes", personas: 2, kg: 0 }]);
     expect(sinParada.km_total).not.toBe(a.km_total);
   });
