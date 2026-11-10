@@ -35,6 +35,8 @@ Abrí la app, tocá **Ingresar** (`/auth`) y usá cualquiera de estas cuentas. T
 5. **Pruebas**: `bunx vitest run src/lib/planner.test.ts` (24 pruebas).
 6. **Compartir**: invitar a `partners@kodarvia.com` desde el botón Compartir del proyecto en Lovable.
 
+Guía paso a paso para revisar las reglas en la previsualización: `VERIFICAR.md`.
+
 ## Stack
 React 19 + TanStack Start + Tailwind CSS v4 + Supabase propio (Postgres, Auth, RLS).
 
